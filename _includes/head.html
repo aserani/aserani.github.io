@@ -8,12 +8,17 @@
 <meta name="description" content="{{ page_description }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.url == '/' or page.url == '/index.html' %}profile{% else %}website{% endif %}">
 <meta property="og:title" content="{{ page_title }}">
 <meta property="og:description" content="{{ page_description }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ '/images/Serani.jpg' | absolute_url }}">
+<meta property="og:image:alt" content="Portrait of Andrea Serani">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_description | escape }}">
+<meta name="twitter:image" content="{{ '/images/Serani.jpg' | absolute_url }}">
+<meta name="twitter:image:alt" content="Portrait of Andrea Serani">
 
 <link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,40 +27,143 @@
 <link rel="stylesheet" href="{{ '/assets/styles.css' | relative_url }}">
 <meta name="theme-color" content="#1565c0">
 
+{% if page.url == '/' or page.url == '/index.html' %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Andrea Serani",
-  "url": "{{ '/' | absolute_url }}",
-  "image": "{{ '/images/Serani.jpg' | absolute_url }}",
-  "jobTitle": "Research Scientist",
-  "worksFor": {
-    "@type": "Organization",
-    "name": "CNR-INM",
-    "url": "https://www.inm.cnr.it"
-  },
-  "affiliation": [
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "University of Bologna",
-      "url": "https://www.unibo.it"
-    },
-    {
-      "@type": "CollegeOrUniversity",
-      "name": "University of Michigan",
-      "url": "https://umich.edu"
+  "@type": "ProfilePage",
+  "@id": "https://aserani.github.io/#profile",
+  "url": "https://aserani.github.io/",
+  "name": "Andrea Serani | Computational Engineering Design",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://aserani.github.io/#website",
+    "url": "https://aserani.github.io/",
+    "name": "Andrea Serani",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://aserani.github.io/#person"
     }
-  ],
-  "sameAs": [
-    "https://orcid.org/0000-0002-8814-1793",
-    "https://scholar.google.com/citations?user=_Tz_sf8AAAAJ",
-    "https://www.scopus.com/authid/detail.uri?authorId=56588993500",
-    "https://www.researchgate.net/profile/Andrea-Serani",
-    "https://github.com/aserani",
-    "https://www.linkedin.com/in/andrea-serani/",
-    "https://www.inm.cnr.it/people/andrea-serani/",
-    "https://www.unibo.it/sitoweb/andrea.serani"
-  ]
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://aserani.github.io/#person",
+    "name": "Andrea Serani",
+    "givenName": "Andrea",
+    "familyName": "Serani",
+    "alternateName": "A. Serani",
+    "url": "https://aserani.github.io/",
+    "image": "https://aserani.github.io/images/Serani.jpg",
+    "description": "Research Scientist at CNR-INM working on computational engineering design, simulation-based design optimization, design-space learning and physics-aware machine learning.",
+    "jobTitle": "Research Scientist",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Institute of Marine Engineering (CNR-INM)",
+      "url": "https://www.inm.cnr.it/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "National Research Council of Italy (CNR)",
+        "url": "https://www.cnr.it/"
+      }
+    },
+    "affiliation": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Bologna",
+        "url": "https://www.unibo.it/"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Michigan",
+        "url": "https://umich.edu/"
+      }
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Roma Tre University",
+      "url": "https://www.uniroma3.it/"
+    },
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "BSc in Mechanical Engineering",
+        "credentialCategory": "Bachelor's degree"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "MSc in Aeronautical Engineering",
+        "credentialCategory": "Master's degree"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "name": "PhD in Mechanical and Industrial Engineering",
+        "credentialCategory": "Doctoral degree"
+      }
+    ],
+    "award": "NATO STO AVT Young Contributor Award (Spring 2026)",
+    "knowsAbout": [
+      "Computational engineering design",
+      "Simulation-based design optimization",
+      "Design-space learning and dimensionality reduction",
+      "Parametric Model Embedding",
+      "Physics-aware machine learning",
+      "Surrogate and multi-fidelity modelling",
+      "Optimization under uncertainty",
+      "Computational fluid dynamics",
+      "Marine engineering"
+    ],
+    "identifier": [
+      {
+        "@type": "PropertyValue",
+        "propertyID": "ORCID",
+        "value": "0000-0002-8814-1793"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "Scopus Author ID",
+        "value": "56588993500"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "OpenAlex",
+        "value": "A5073878030"
+      },
+      {
+        "@type": "PropertyValue",
+        "propertyID": "DBLP",
+        "value": "150/2607"
+      }
+    ],
+    "sameAs": [
+      "https://orcid.org/0000-0002-8814-1793",
+      "https://scholar.google.com/citations?user=_Tz_sf8AAAAJ",
+      "https://www.scopus.com/authid/detail.uri?authorId=56588993500",
+      "https://www.researchgate.net/profile/Andrea-Serani",
+      "https://github.com/aserani",
+      "https://www.linkedin.com/in/andrea-serani/",
+      "https://www.inm.cnr.it/people/andrea-serani/",
+      "https://www.unibo.it/sitoweb/andrea.serani",
+      "https://dblp.org/pid/150/2607.html",
+      "https://openalex.org/authors/A5073878030",
+      "https://www.sciencedirect.com/author/56588993500/andrea-serani",
+      "https://iris.cnr.it/cris/rp/rp07126"
+    ]
+  }
 }
 </script>
+{% else %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": {{ page.url | absolute_url | append: '#webpage' | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "name": {{ page_title | jsonify }},
+  "description": {{ page_description | jsonify }},
+  "inLanguage": "en",
+  "isPartOf": {"@id": "https://aserani.github.io/#website"},
+  "about": {"@id": "https://aserani.github.io/#person"}
+}
+</script>
+{% endif %}
