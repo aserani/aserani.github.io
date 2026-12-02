@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aserani.github.io/sitemap.xml
